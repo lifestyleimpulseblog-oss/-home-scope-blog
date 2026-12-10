@@ -1,0 +1,72 @@
+backend:
+  name: git-gateway
+  branch: main
+
+site_url: https://home-scope-blog.netlify.app
+display_url: https://home-scope-blog.netlify.app
+logo_url: ""
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "stories"
+    label: "Stories"
+    label_singular: "Story"
+    folder: "content/stories"
+    create: true
+    delete: true
+    format: "json"
+    extension: "json"
+    slug: "{{fields.slug}}"
+    identifier_field: "title"
+    summary: "{{title}} | {{room}} | {{date}}"
+    sortable_fields: ["date", "title", "room"]
+    preview_path: "story.html?slug={{slug}}"
+    fields:
+      - label: "Title"
+        name: "title"
+        widget: "string"
+      - label: "Slug (URL part, e.g. small-kitchen-shelf)"
+        name: "slug"
+        widget: "string"
+        pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Only small letters, numbers and hyphens. Example: small-kitchen-shelf"]
+      - label: "Date"
+        name: "date"
+        widget: "datetime"
+      - label: "Room"
+        name: "room"
+        widget: "select"
+        options:
+          - { label: "Living Room", value: "living" }
+          - { label: "Kitchen", value: "kitchen" }
+          - { label: "Bedroom", value: "bedroom" }
+          - { label: "Kids Room", value: "kids" }
+          - { label: "Fitness Nook", value: "fitness" }
+          - { label: "Work Corner", value: "work" }
+          - { label: "Entryway", value: "entry" }
+          - { label: "Storage", value: "storage" }
+      - label: "Life Stage"
+        name: "life_stage"
+        widget: "select"
+        required: false
+        options: ["Before Kids", "Toddler (0-4y)", "Kid (5-10y)", "Teen", "WFH Era", "Self-care Era"]
+      - label: "Excerpt (short line shown on the card)"
+        name: "excerpt"
+        widget: "text"
+      - label: "SEO Description (max 155 characters, for Google)"
+        name: "seo_description"
+        widget: "text"
+        required: false
+        pattern: ["^[\\s\\S]{0,155}$", "Keep it 155 characters or less"]
+      - label: "Cover Image"
+        name: "cover_image"
+        widget: "image"
+        required: false
+      - label: "Body"
+        name: "body"
+        widget: "markdown"
+      - label: "Published"
+        name: "published"
+        widget: "boolean"
+        default: true
