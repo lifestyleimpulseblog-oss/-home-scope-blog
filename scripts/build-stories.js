@@ -30,6 +30,9 @@ for (const file of files) {
       life_stage: data.life_stage || "",
       excerpt: data.excerpt || "",
       cover_image: data.cover_image || "",
+      price: data.price || "",
+      product_link: data.product_link || "",
+      product_name: data.product_name || "",
     });
   } catch (e) {
     console.warn("Skipping " + file + ": " + e.message);
