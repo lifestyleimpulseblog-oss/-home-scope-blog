@@ -34,6 +34,8 @@
     .body img{max-width:100%;height:auto;border-radius:16px}
     .body blockquote{margin:1.2em 0;padding:14px 18px;border-left:2px solid #C65D3A;background:#FFF6E9;border-radius:0 12px 12px 0}
     .body ul,.body ol{padding-left:1.3em}
+    .prod{margin-top:32px;border:1px solid #EDE6DD;border-radius:14px;background:#fff;padding:18px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    .buy{display:block;margin-top:12px;text-align:center;background:#1A1A1A;color:#fff;text-decoration:none;border-radius:999px;padding:13px;font-size:12px}
     .empty{border:1px solid #EDE6DD;border-radius:16px;background:#fff;padding:48px;text-align:center}
     footer{background:#1A1A1A;color:#FFFCF8}
     footer .in{max-width:1280px;margin:0 auto;padding:40px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
@@ -83,7 +85,8 @@
             (metaBits ? '<div class="meta mono">' + metaBits + '</div>' : "") +
             (s.excerpt ? '<p class="excerpt">' + esc(s.excerpt) + '</p>' : "") +
             (s.cover_image ? '<div class="cover"><img src="' + esc(s.cover_image) + '" alt="' + esc(s.title) + '"></div>' : "") +
-            '<div class="body">' + bodyHtml + '</div>';
+            '<div class="body">' + bodyHtml + '</div>' +
+            (s.product_link && /^https?:\/\//i.test(s.product_link) ? '<div class="prod"><div><div class="mono" style="font-size:10px;letter-spacing:.1em;opacity:.4">OUR PICK</div><div style="font-weight:500;margin-top:6px">' + esc(s.product_name || s.title) + '</div></div>' + (s.price ? '<div class="mono" style="font-size:13px;font-weight:500">' + esc(s.price) + '</div>' : '') + '</div><a class="buy mono" href="' + esc(s.product_link) + '" target="_blank" rel="noopener noreferrer sponsored">Check Price \u2197</a><div class="mono" style="font-size:10px;opacity:.4;text-align:center;margin-top:10px">Affiliate link \u2022 We may earn commission</div>' : '');
         })
         .catch(notFound);
     })();
